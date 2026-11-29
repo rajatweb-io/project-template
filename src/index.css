@@ -55,12 +55,13 @@ a {
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .site-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   padding: 12px var(--gutter);
   border-bottom: 1px solid var(--border);
   font-size: 0.875rem;
@@ -69,6 +70,7 @@ a {
 .site-header__back {
   text-decoration: none;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .site-header__back:hover {
@@ -76,8 +78,12 @@ a {
 }
 
 .site-header__name {
+  min-width: 0;
   font-weight: 600;
   margin-inline-end: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .site-header__link {
